@@ -1,0 +1,51 @@
+﻿@model WebApplication1.Models.CongViec
+
+@{
+    ViewData["Title"] = "Xóa công việc";
+}
+
+<div style="max-width: 600px; margin: 50px auto; padding: 30px; background-color: #fff3cd; border: 3px solid #ffc107; border-radius: 10px;">
+    <h2 style="color: #dc3545; text-align: center; margin-bottom: 20px;"> CẢNH BÁO!</h2>
+
+    <h3 style="text-align: center; margin-bottom: 30px;">Bạn có chắc chắn muốn xóa công việc này không?</h3>
+
+    <hr style="border: 1px solid #dee2e6;" />
+
+    <div style="background-color: white; padding: 20px; border-radius: 5px; margin-top: 20px;">
+        <dl style="margin: 0;">
+            <dt style="font-weight: bold; margin-bottom: 10px;">Mã công việc:</dt>
+            <dd style="margin-bottom: 15px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;">
+                <strong>@Model.MaCongViec</strong>
+            </dd>
+
+            <dt style="font-weight: bold; margin-bottom: 10px;">Tên công việc:</dt>
+            <dd style="margin-bottom: 15px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;">
+                @Model.TenCongViec
+            </dd>
+
+            <dt style="font-weight: bold; margin-bottom: 10px;">Trạng thái:</dt>
+            <dd style="margin-bottom: 15px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;">
+                @if (Model.TrangThaiHoanThanh)
+                {
+                    <span style="background-color: #28a745; color: white; padding: 5px 10px; border-radius: 5px; display: inline-block;">
+                        ✓ Hoàn thành
+                    </span>
+                }
+                else
+                {
+                    <span style="background-color: #ffc107; color: #000; padding: 5px 10px; border-radius: 5px; display: inline-block;">
+                        Chưa hoàn thành
+                    </span>
+                }
+            </dd>
+        </dl>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 30px;">
+        <form asp-action="Delete" asp-route-id="@Model.MaCongViec" method="post">
+            <input type="submit" value="Xóa" class="btn btn-danger" />
+            <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+        </form>
+        
+    </div>
+</div>

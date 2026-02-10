@@ -1,0 +1,62 @@
+﻿@model WebApplication1.Models.CongViec
+
+@{
+    ViewData["Title"] = "Sửa công việc";
+}
+
+<div style="max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa; border-radius: 10px;">
+    <h2 style="color: #ffc107; text-align: center; margin-bottom: 30px;">SỬA CÔNG VIỆC</h2>
+    <hr style="border: 1px solid #dee2e6;" />
+
+    <form asp-action="Edit" style="margin-top: 20px;">
+        <input type="hidden" asp-for="MaCongViec" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger" style="color: #dc3545; margin-bottom: 20px;"></div>
+
+        <!-- Mã công việc (chỉ đọc) -->
+        <div style="margin-bottom: 20px;">
+            <label asp-for="MaCongViec" style="font-weight: bold; display: block; margin-bottom: 8px;">
+                Mã công việc:
+            </label>
+            <input asp-for="MaCongViec"
+                   readonly
+                   style="width: 100%; padding: 10px; background-color: #e9ecef; border: 1px solid #ced4da; border-radius: 5px; font-size: 16px;" />
+        </div>
+
+        <!-- Tên công việc -->
+        <div style="margin-bottom: 20px;">
+            <label asp-for="TenCongViec" style="font-weight: bold; display: block; margin-bottom: 8px;">
+                Tên công việc:
+            </label>
+            <input asp-for="TenCongViec"
+                   class="form-control"
+                   style="width: 100%; padding: 10px; border: 2px solid #ced4da; border-radius: 5px; font-size: 16px;"
+                   placeholder="Nhập tên công việc..." />
+            <span asp-validation-for="TenCongViec" class="text-danger" style="color: #dc3545; font-size: 14px; margin-top: 5px; display: block;"></span>
+        </div>
+
+        <!-- Trạng thái hoàn thành -->
+        <div style="margin-bottom: 20px;">
+            <label style="display: flex; align-items: center; cursor: pointer;">
+                <input asp-for="TrangThaiHoanThanh" type="checkbox" style="width: 20px; height: 20px; margin-right: 10px;" />
+                <span style="font-weight: bold;">Đánh dấu đã hoàn thành</span>
+            </label>
+        </div>
+
+        <!-- Nút submit -->
+        <div style="display: flex; gap: 10px; margin-top: 30px;">
+            <input type="submit" value="Lưu thay đổi"
+                   style="flex: 1; padding: 12px; background-color: #ffc107; color: #000; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;" />
+            <a asp-action="Index"
+               style="flex: 1; padding: 12px; background-color: #6c757d; color: white; border: none; border-radius: 5px; font-size: 16px; text-align: center; line-height: 20px; text-decoration: none;">
+                Hủy
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

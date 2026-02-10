@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Danh sách công việc";
+}
+
+<h1>DANH SÁCH CÔNG VIỆC</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Thêm mới công việc</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>Mã công việc</th>
+            <th>Tên công việc</th>
+            <th>Trạng thái hoàn thành</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaCongViec</td>
+                <td>@item.TenCongViec</td>
+                <td>
+                    @if (item.TrangThaiHoanThanh)
+                    {
+                        <span class="badge bg-success">Hoàn thành</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning">Chưa hoàn thành</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.MaCongViec" class="btn btn-sm btn-primary">Sửa</a>
+                    <a asp-action="Details" asp-route-id="@item.MaCongViec" class="btn btn-sm btn-info text-white">Chi tiết</a>
+                    <a asp-action="Delete" asp-route-id="@item.MaCongViec" class="btn btn-sm btn-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
